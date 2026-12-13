@@ -1,0 +1,176 @@
+
+# Demonstration #1 (scoping)
+
+def myFunction():
+    number = 42
+    print (number)
+
+myFunction()
+
+---
+
+# NB error
+
+def myFunction():
+    number = 42
+
+myFunction()
+print (number) 
+
+---
+def myFunction():
+    number = 42 # local variable
+    print (number)
+
+number = 333
+print (number)
+myFunction()
+print (number)
+
+---
+
+def myFunction():
+    print (number)
+
+number = 333 # global variable
+print (number)
+myFunction()
+print (number)
+
+---
+
+# NB error
+
+def myFunction(): 
+    print (number)
+    number += 1
+
+number = 333 # global variable
+print (number)
+myFunction()
+print (number)
+
+---
+def myFunction(): 
+    number = 42
+    print (number)
+    number += 1
+    print (number)
+
+number = 333 
+print (number)
+myFunction()
+print (number)
+
+---
+
+def myFunction():
+    print (number)
+    newLocal = number
+    newLocal +=1
+    return newLocal
+
+number = 333
+print (number)
+returnVal = myFunction()
+
+print (returnVal)
+
+---
+
+def myFunction():
+    global number
+    number = 123
+    print (number)
+    number +=1
+    print (number)
+
+
+myFunction()
+number +=1
+print (number)
+
+---
+
+def myFunction():
+    global number 
+    print (number)
+    number +=1
+    print (number)
+
+number = 42
+print (number)
+myFunction()
+number +=1
+print (number)
+
+-------------
+# Demonstration #2 (Access control)
+
+
+class Cat:
+    def __init__(self, name):
+        self.name = name
+        self.__secretName = "Pprp" # Private attribute
+
+    def printNames(self):
+        print("Human name: %s" % self.name)
+        print("Secret name: %s" % self.__secretName)
+
+
+myCat = Cat("Bella")
+myCat.printNames()
+
+print (myCat.name)
+print (myCat.__secretName)  # NB error - this is private
+
+
+# Demonstration #3 (Overloading)
+
+def sayHello(name=None):
+    if name != None :
+         print ("Hello %s" % name)
+    else:
+        print ("Hello")
+
+
+sayHello()
+sayHello("Tim")
+
+----
+
+def sayHello(name=None, lastName=None):
+    if name != None and lastName != None:
+        print ("Hello %s %s" % (name, lastName))
+        
+    if name != None and lastName == None:
+         print ("Hello %s" % name)
+
+    if name == None and lastName == None:
+        print ("Hello")
+
+
+sayHello("Tim")
+sayHello("Tim", "Brailsford")
+sayHello()
+
+---
+
+class Cat:
+    def meow(self):
+        print ("Meow!")
+
+class Dog:
+    def bark(self):
+        print("Woof!")
+
+def animalNoise(animal):
+    if isinstance(animal, Cat):
+        animal.meow()
+    if isinstance(animal, Dog):
+        animal.bark()
+
+myCat = Cat()
+myDog = Dog()
+
+animalNoise(myDog)
