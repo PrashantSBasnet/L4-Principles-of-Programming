@@ -1,0 +1,140 @@
+# Demonstration 1
+
+class Cat:
+    name = ""
+    age = 0.0
+
+cat1 = Cat()
+cat2 = Cat()
+
+cat1.name = "Bella"
+cat1.age = 1.0
+
+cat2.name = "Max"
+cat2.age = 1.5
+
+print (cat1.name, end=" (")
+print (cat1.age, end=")\n")
+print (cat2.name, end=" (")
+print (cat2.age, end=")\n")
+
+
+# Demonstration 2
+
+class Cat:
+    name = ""
+    age = 0.0
+
+    def meow(self):
+        print("%s meowing" % self.name)
+        
+
+cat1 = Cat()
+cat1.name = "Bella"
+cat1.meow()
+
+cat2 = Cat()
+cat2.name = "Max"
+cat2.meow()
+
+
+# Demonstration 3
+
+class Demo:
+
+    def __init__(self):
+        print ("This is the constructor")
+
+myObject = Demo()
+
+
+
+
+# Demonstration 4
+
+class Cat:
+
+    def __init__ (self, name, age):
+        self.name = name
+        self.age = age
+
+    def meow(self):
+        print("%s meowing" % self.name)
+        
+
+cat1 = Cat("Bella", 1.0)
+cat1.meow()
+
+cat2 = Cat("Max", 1.5)
+cat2.meow()
+
+
+# Demonstration 4.1
+class Cat:
+
+    def __init__ (self, name =None, age =None):
+        self.name = name
+        self.age = age
+
+    def meow(self):
+        print("%s meowing" % self.name)
+    def getAge(self):
+        print("%s's age is %.1f" % (self.name, self.age))
+
+#if we don't assign None to the variables, it will give an error when creating the following instance
+#Unlike C++/Java, Python doesn't explicitly support method overloading. So assinging None will simply behave like a default constructor
+cat1 = Cat()
+cat1.meow()
+
+cat2 = Cat("Bella", 1.0)
+cat2.meow()
+cat2.getAge()
+
+# Demonstration 5
+
+class Demo:
+
+    staticVar = 0
+
+    def __init__(self, iVar):
+        self.iVar = iVar
+    
+myObject1 = Demo(42)
+myObject2 = Demo(42)
+
+print(myObject1.iVar)
+print(myObject2.iVar)
+
+myObject1.iVar = 900
+print(myObject1.iVar)
+print(myObject2.iVar)
+
+Demo.staticVar = 333
+print(myObject1.staticVar)
+print(myObject2.staticVar)
+
+
+# Demonstration 6
+
+class Cat:
+
+    catCount = 0
+
+    def __init__ (self, name, age):
+        self.name = name
+        self.age = age
+        Cat.catCount += 1
+
+    def meow(self):
+        print("%s is meowing" % self.name)
+        
+
+cat1 = Cat("Bella", 1.0)
+cat1.meow()
+print(Cat.catCount)
+
+cat2 = Cat("Max", 1.5)
+cat2.meow()
+print(Cat.catCount)
+print(cat1.catCount)
+
